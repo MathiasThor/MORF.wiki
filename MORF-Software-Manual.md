@@ -50,7 +50,6 @@ _Subscribes to_
 
 ## Connecting a joystick
 It is possible to connect a PS3 or XBOX joystick to MORF. Just press the PS or XBOX button on the joystick when the NUC is booted and the joystick should connect automatically.
-```
 
 ## Installing ansible for wireless controll
 When your laptop is connected to the wireless network of the NUC-PC it is possible to use the following commands to wirelessly control the NUC-PC. These commands, first of all, requires you to have ansible installed:
