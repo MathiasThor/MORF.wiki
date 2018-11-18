@@ -8,29 +8,25 @@ At boot, the following hardware interfacing ROS node will be started at boot.
 
 ***
 
-The **_dynamixel_ros_driver_** ROS node:
-
+The **_dynamixel_ros_driver_** ROS node:  
 _Publishing_
 * joint_Positions _(positions of all joints in rad)_ 
 * joint_Velocities _(angular velocity of all joints in rad/s)_
 * joint_Torques _(torque of all joints in Nm)_
 * joint_ErrorStates
 
-_Subscribes to_
+_Subscribes to_  
 * multi_joint_commands _(see description below)_
 
-_Description_
-
-If you want to control the joints you can publish to the multi_joint_commands topic using the following format:
+_Description_: If you want to control the joints you can publish to the multi_joint_commands topic using the following format:
 ```{r, engine='bash', count_lines}
 Float array: [ID_1, ID_1_DESIRED_POSITION_IN_RAD, ID_2 ID_2_DESIRED_POSITION_IN_RAD, ..., ID_N ID_N_DESIRED_POSITION_IN_RAD]
 ```
-Note that the desired positions are in radians and that the sign of the position tells the motor which way to rotate.
+**Note** that the desired positions are in radians and that the sign of the position tells the motor which way to rotate.
 
 ***
 
-The **_IMU_** ROS node:
-
+The **_IMU_** ROS node:  
 _Publishes_
 * ?
 * ?
@@ -38,8 +34,7 @@ _Publishes_
 
 ***
 
-The **_blinkstick_** ROS node:
-
+The **_blinkstick_** ROS node:  
 _Subscribes to_
 * ?
 * ?
@@ -79,18 +74,15 @@ _Description_: Transfers a compiled controller (binary file) from ?? on the host
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_start.yml
 ```
-_Description_: Starts the ROS nodes for the hardware interface to the sensors and servos.
-
-**Note**: This command is automatically executed at boot.
-
+_Description_: Starts the ROS nodes for the hardware interface to the sensors and servos.  
+**Note**: This command is automatically executed at boot.  
 **Note**: This will make the joints stiff, so remember to put the legs in a sensible position before running this command.
 
 ### Stop driver:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_stop.yml
 ```
-_Description_: Stops the ROS nodes for the hardware interface to the sensors and servos.
-
+_Description_: Stops the ROS nodes for the hardware interface to the sensors and servos.  
 **Note**: This will loosen the joint, so make sure that robot will not get damaged if this command is executed.
 
 ### Transfer drivers to the robot:
