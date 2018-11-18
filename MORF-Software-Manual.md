@@ -8,39 +8,35 @@ At boot, the following hardware interfacing ROS node will be started at boot.
 
 ***
 
-The **_dynamixel_ros_driver_** ROS node:  
-_Publishing_
+### dynamixel_ros_driver ROS node
+**Publishing**
 * joint_Positions _(positions of all joints in rad)_ 
 * joint_Velocities _(angular velocity of all joints in rad/s)_
 * joint_Torques _(torque of all joints in Nm)_
 * joint_ErrorStates
 
-_Subscribes to_  
+**Subscribes to**
 * multi_joint_commands _(see description below)_
 
-_Description_: If you want to control the joints you can publish to the multi_joint_commands topic using the following format:
+**Description**:  
+If you want to control the joints you can publish to the multi_joint_commands topic using the following format:
 ```{r, engine='bash', count_lines}
 Float array: [ID_1, ID_1_DESIRED_POSITION_IN_RAD, ID_2 ID_2_DESIRED_POSITION_IN_RAD, ..., ID_N ID_N_DESIRED_POSITION_IN_RAD]
 ```
 **Note** that the desired positions are in radians and that the sign of the position tells the motor which way to rotate.
 
-***
-
-The **_IMU_** ROS node:  
-_Publishes_
+### IMU ROS node 
+**Publishes**
 * ?
 * ?
 * ?
 
-***
-
-The **_blinkstick_** ROS node:  
-_Subscribes to_
+### blinkstick ROS node
+**Subscribes to**
 * ?
 * ?
 * ?
 
-***
 ## Installing Ansible for wireless control
 Install Ansible
 ```{r, engine='bash', count_lines}
