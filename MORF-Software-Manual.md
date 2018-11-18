@@ -46,44 +46,16 @@ _Subscribes to_
 * ?
 
 ***
-
-## Connecting a joystick
-It is possible to connect a PS3 or XBOX joystick to MORF. Just press the PS or XBOX button on the joystick when the NUC is booted and the joystick should connect automatically.
-
-## Installing ansible for wireless controll
-When your laptop is connected to the wireless network of the NUC-PC it is possible to use the following commands to wirelessly control the NUC-PC. These commands, first of all, requires you to have ansible installed:
+## Installing Ansible for wireless control
+Install Ansible
 ```{r, engine='bash', count_lines}
 sudo apt install ansible
 ```
-the MORF playbook is placed in **/workspace/gorobots/utils/morfscripts/ansible/Playbook**. If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](https://gitlab.com/ens_sdu/gorobots/wikis/VREP-Installation) (contact mathias@mmmi.sdu.dk to get access if you don't have). If you have done this, but still don't have the _morfscripts_ directory then do the following:
+The MORF playbook is placed in _/workspace/gorobots/utils/morfscripts/ansible/Playbook_. 
+If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](https://gitlab.com/ens_sdu/gorobots/wikis/VREP-Installation) (contact mathias@mmmi.sdu.dk to get access if you don't have).
 
-1. Configure a remote that points to the upstream repository in Git
-```{r, engine='bash', count_lines}
-git remote add upstream git@gitlab.com:ens_sdu/gorobots.git
-```
-2. Fetch the branches and their respective commits from the upstream repository
-```{r, engine='bash', count_lines}
-git fetch upstream
-```
-3. Check out your fork's local master branch.
-```{r, engine='bash', count_lines}
-git checkout master
-```
-4. Merge the changes from upstream/master into your local master branch
-```{r, engine='bash', count_lines}
-git merge upstream/master
-```
-5. Check for merge conflicts with (you may need to install meld)
-```{r, engine='bash', count_lines}
-meld .
-```
-
-**Note** if you get **an error** about missing premissions when running the commands in the next section, then run the following:
-```{r, engine='bash', count_lines}
-ssh-copy-id morf-one@192.168.0.1
-```
-## Commands for wireless controll
-From inside the **Playbook** (_/gorobots/utils/morfscripts/ansible/Playbook_) directory, you can run the following commands.
+## Ansible commands
+The following commands assume that you are located in the playbook directory _(/gorobots/utils/morfscripts/ansible/Playbook)_.
 
 ### Start controller (runs your controller):
 ```{r, engine='bash', count_lines}
@@ -155,6 +127,9 @@ In the same terminal, as you executed the above commands in on your laptop, you 
 rosrun rqt_plot rqt_plot
 ```
 The above command will open a new window in which you can try to visualize the position of joint 11, by writing **/joint_positions/data[0]** in the _Topic_ field and pressing the _+ botton_.
+
+## Connecting a joystick
+It is possible to connect a PS3 or XBOX joystick to MORF. Just press the PS or XBOX button on the joystick when the NUC is booted and the joystick should connect automatically.
 
 ## Support
 Feel free to write me on mathias@mmmi.sdu.dk if you have any issues with this guide.
