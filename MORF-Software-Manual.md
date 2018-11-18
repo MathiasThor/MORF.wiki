@@ -1,18 +1,33 @@
 ## Starting MORF
-To control MORF you will first of all need to power op the onboard NUC-PC. To do this plug in the power jack into the NUC-PCand **AFTERWARDS** the battery to the power boards. Then press the black button and wait for the NUC-PC to power up. The NUC-PC is ready when you can see its wireless network called "morf-onepc". The password for this network is _morf1234_. 
+1. Plug in charged LiPo battery
+2. Press black button and wait for the Intel NUC to power up (the NUC is ready when the joint turn stiff)
+3. Connect to the wireless network using the password: _morf1324_
 
-The _dynamixel_ros_driver_ will start at boot, and make the joints stiff. **Please make sure that the CF/shoulder joints are in a horizontal configuration, as it in a vertical one will try to move into itself**. 
+## ROS nodes
+At boot, the following hardware interfacing ROS node will be started at boot.
 
-The _dynamixel_ros_driver_ will be publishing the following topics:
-* joint_IDs
+The **_dynamixel_ros_driver_** ROS node:
+_Publishing_
+* Publishes
 * joint_Positions
 * joint_Velocities
 * joint_Torques
 * joint_ErrorStates
-
-and subscribing to the following:
+_Subscribes to_
 * multi_joint_commands
 * joint_reboot
+
+The **_IMU_** ROS node:
+_Publishes_
+* ?
+* ?
+* ?
+
+The **_blinkstick_** ROS node will be subscribing to the following topics:
+_Subscribes to_
+* ?
+* ?
+* ?
 
 If you want to control the joints you can publish to the multi_joint_commands topic using the following format:
 ```{r, engine='bash', count_lines}
