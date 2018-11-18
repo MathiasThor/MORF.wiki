@@ -89,8 +89,7 @@ _Description_: Stops the ROS nodes for the hardware interface to the sensors and
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory  morf_update_dynamixel.yml
 ```
-_Description_: Transfers ROS nodes soruce code from ?? on the host pc to ?? on MORF
-
+_Description_: Transfers ROS nodes soruce code from ?? on the host pc to ?? on MORF  
 **Note**: You need to compile the driver afterwards using - see _Compiling the driver workspace on MORF_ below.
 
 ### Compiling the driver workspace on MORF
