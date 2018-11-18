@@ -23,7 +23,7 @@ _Publishes_
 * ?
 * ?
 
-The **_blinkstick_** ROS node will be subscribing to the following topics:
+The **_blinkstick_** ROS node:
 _Subscribes to_
 * ?
 * ?
