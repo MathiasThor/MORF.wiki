@@ -104,23 +104,8 @@ Transfers ROS nodes soruce code from ?? on the host pc to ?? on MORF
 **Description**:  
 Combiles the catkin workspace in ?? on MORF
 
-### Show raw log files:
-To see raw log files on the robot first:
-```{r, engine='bash', count_lines}
-ssh morf-one@192.168.0.1
-```
-then cd to Service you want to see:
-```{r, engine='bash', count_lines}
-cd ros-dynamixel-driver
-```
-and finally Run tail command to follow file:
-```{r, engine='bash', count_lines}
-tail -f log/main/current
-```
-**Note**: If noting is suddenly not written to the file(current), the file might have rotated. Stop the tail command, and start it again to follow the new file.
-
 ## Plotting the feedback from the joints
-If you want to see the feedback from the joints, that is published by the NUC-PC, you have to do the following.
+The following lets you see the sensory feedback in a graph.
 
 Start by connecting to MORF with ssh:
 ```{r, engine='bash', count_lines}
@@ -136,11 +121,11 @@ then open a new terminal on your laptop and write the following:
 export ROS_IP=0.0.0.0
 export ROS_MASTER_URI=http://192.168.0.1:11311
 ```
-In the same terminal, as you executed the above commands in on your laptop, you should now be able to visualize the joint-feedback using the following command:
+In the same terminal, as you executed the above commands in on your laptop, run:
 ```{r, engine='bash', count_lines}
 rosrun rqt_plot rqt_plot
 ```
-The above command will open a new window in which you can try to visualize the position of joint 11, by writing **/joint_positions/data[0]** in the _Topic_ field and pressing the _+ botton_.
+To e.g. visualize joint position 0 write **/joint_positions/data[0]** in the _Topic_ field and pressing the _+ botton_.
 
 ## Connecting a joystick
 It is possible to connect a PS3 or XBOX joystick to MORF. Just press the PS or XBOX button on the joystick when the NUC is booted and the joystick should connect automatically.
