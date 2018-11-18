@@ -20,6 +20,7 @@ _Subscribes to_
 * multi_joint_commands _(see description below)_
 
 _Description_
+
 If you want to control the joints you can publish to the multi_joint_commands topic using the following format:
 ```{r, engine='bash', count_lines}
 Float array: [ID_1, ID_1_DESIRED_POSITION_IN_RAD, ID_2 ID_2_DESIRED_POSITION_IN_RAD, ..., ID_N ID_N_DESIRED_POSITION_IN_RAD]
