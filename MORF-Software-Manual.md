@@ -12,12 +12,12 @@ The **_dynamixel_ros_driver_** ROS node:
 
 _Publishing_
 * joint_Positions _(positions of all joints in rad)_ 
-* joint_Velocities _(angular velocity of all joints in rad rad/s)_
+* joint_Velocities _(angular velocity of all joints in rad/s)_
 * joint_Torques _(torque of all joints in Nm)_
 * joint_ErrorStates
 
 _Subscribes to_
-* multi_joint_commands (in rad)
+* multi_joint_commands _(see description below)_
 * joint_reboot
 
 _Description_
