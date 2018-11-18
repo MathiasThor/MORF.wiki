@@ -6,8 +6,6 @@
 ## ROS nodes
 At boot, the following hardware interfacing ROS node will be started at boot.
 
-***
-
 ### dynamixel_ros_driver ROS node
 **Publishing**
 * joint_Positions _(positions of all joints in rad)_ 
