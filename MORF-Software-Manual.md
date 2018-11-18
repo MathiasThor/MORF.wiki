@@ -80,7 +80,9 @@ _Description_: Transfers a compiled controller (binary file) from ?? on the host
 ansible-playbook -i inventory morf_driver_start.yml
 ```
 _Description_: Starts the ROS nodes for the hardware interface to the sensors and servos.
+
 **Note**: This command is automatically executed at boot.
+
 **Note**: This will make the joints stiff, so remember to put the legs in a sensible position before running this command.
 
 ### Stop driver:
@@ -88,6 +90,7 @@ _Description_: Starts the ROS nodes for the hardware interface to the sensors an
 ansible-playbook -i inventory morf_driver_stop.yml
 ```
 _Description_: Stops the ROS nodes for the hardware interface to the sensors and servos.
+
 **Note**: This will loosen the joint, so make sure that robot will not get damaged if this command is executed.
 
 ### Transfer drivers to the robot:
@@ -95,6 +98,7 @@ _Description_: Stops the ROS nodes for the hardware interface to the sensors and
 ansible-playbook -i inventory  morf_update_dynamixel.yml
 ```
 _Description_: Transfers ROS nodes soruce code from ?? on the host pc to ?? on MORF
+
 **Note**: You need to compile the driver afterwards using - see _Compiling the driver workspace on MORF_ below.
 
 ### Compiling the driver workspace on MORF
