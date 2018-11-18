@@ -57,39 +57,52 @@ If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](
 ## Ansible commands
 The following commands assume that you are located in the playbook directory _(/gorobots/utils/morfscripts/ansible/Playbook)_.
 
-### Start controller (runs your controller):
+### Start locomotion controller:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_start.yml
 ```
-**Note**: If you want to control the robot using a joystick, please connect it before executing this command. Otherwise stop and start the controller again.
-### Stop controller:
+_Description_: Runs the controller placed on MORF
+
+### Stop locomotion controller:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_stop.yml
 ```
+_Description_: Stops the controller placed on MORF
+
 ### Transfer controller to robot:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_transfer_controller.yml
 ```
+_Description_: Transfers a compiled controller (binary file) from ?? on the host PC to ?? on MORF
+
 ### Start driver:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_start.yml
 ```
+_Description_: Starts the ROS nodes for the hardware interface to the sensors and servos.
 **Note**: This command is automatically executed at boot.
-**Note**: This will make the joints stiff, so remember to put the legs in a horizontal porisiton before running this command.
+**Note**: This will make the joints stiff, so remember to put the legs in a sensible position before running this command.
+
 ### Stop driver:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_stop.yml
 ```
+_Description_: Stops the ROS nodes for the hardware interface to the sensors and servos.
 **Note**: This will loosen the joint, so make sure that robot will not get damaged if this command is executed.
-### Transfer dynamixel driver (i.e. the driver) to the robot:
+
+### Transfer drivers to the robot:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory  morf_update_dynamixel.yml
 ```
-**Note**: You need to compile the driver afterwards using. See Compiling the dynamixel driver
-### Compiling the dynamixel driver workspace
+_Description_: Transfers ROS nodes soruce code from ?? on the host pc to ?? on MORF
+**Note**: You need to compile the driver afterwards using - see _Compiling the driver workspace on MORF_ below.
+
+### Compiling the driver workspace on MORF
 ```{r, engine='bash', count_lines}
 ./compile_dynamixel.sh
 ```
+_Description_: Combiles the catkin workspace in ?? on MORF
+
 ### Show raw log files:
 To see raw log files on the robot first:
 ```{r, engine='bash', count_lines}
