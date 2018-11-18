@@ -25,15 +25,17 @@ Float array: [ID_1, ID_1_DESIRED_POSITION_IN_RAD, ID_2 ID_2_DESIRED_POSITION_IN_
 
 ### IMU ROS node 
 **Publishes**
-* ?
-* ?
-* ?
+* Imu _(imu msgs)_
+* Temperature _(temp msgs)_
+
+**Note** the IMU sensor can be calibrated using the following command on MORF:
 
 ### blinkstick ROS node
 **Subscribes to**
-* ?
-* ?
-* ?
+* set_all_led _(see description below)_
+* set_seperate_led _(see description below)_
+
+**Description**:  
 
 ## Installing Ansible for wireless control
 Install Ansible
