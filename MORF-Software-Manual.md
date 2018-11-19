@@ -32,10 +32,13 @@ Float array: [ID_1, ID_1_DESIRED_POSITION_IN_RAD, ID_2 ID_2_DESIRED_POSITION_IN_
 
 ### blinkstick ROS node
 **Subscribes to**
-* set_all_led _(see description below)_
-* set_seperate_led _(see description below)_
+* set_all_led _(ColorRGBA msgs)_
+* set_single_led _(ColorRGBA msgs)_
 
 **Description**:  
+In the _set_all_led_ all LEDs are set accordingly to the **R**, **G**, ang **B** values (0-255). **A** is not used.  
+In the _set_single_led_ the LED specified by **A** (0-7) is set accordingly to the **R**, **G**, ang **B** values (0-255)
+
 
 ## Installing Ansible for wireless control
 Install Ansible
