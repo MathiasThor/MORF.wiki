@@ -33,8 +33,8 @@ Float array: [ID1, ID1_DESIRED_POS_RAD, ID2, ID2_DESIRED_POS_RAD, ... , IDn, IDn
 
 ### blinkstick ROS node
 **Subscribes to**
-* set_all_led _(ColorRGBA msgs)_
-* set_single_led _(ColorRGBA msgs)_
+* set_all_led _(Set color as RGB (ColorRGBA msgs))_
+* set_single_led _(Set color of led A as RGB (ColorRGBA msgs))_
 
 **Description**:  
 In the _set_all_led_ all LEDs are set accordingly to the **R**, **G**, ang **B** values (0-255). **A** is not used.  
