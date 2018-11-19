@@ -25,10 +25,11 @@ Float array: [ID1, ID1_DESIRED_POS_RAD, ID2, ID2_DESIRED_POS_RAD, ... , IDn, IDn
 
 ### IMU ROS node 
 **Publishes**
-* Imu _(imu msgs)_
-* Temperature _(temp msgs)_
+* Imu _(quaternion orientation, angular vel, linear acc (imu msgs))_
+* Euler _(euler orientation in x, y, z (vector3 msgs))_
+* Temperature _(temperature as float (temp msgs))_
 
-**Note** the IMU sensor can be calibrated using the following command on MORF:
+**Note** the IMU sensor can be calibrated using **bno055_calibration.py** placed in the _catkin/ros_bno055_driver/nodes_ directory.
 
 ### blinkstick ROS node
 **Subscribes to**
