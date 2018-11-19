@@ -19,7 +19,7 @@ At boot, the following hardware interfacing ROS node will be started at boot.
 **Description**:  
 Use _multi_joint_commands_ to control the servos. The array should be arranged in the following format:  
 ```{r, engine='bash', count_lines}
-Float array: [ID1, ID1_DESIRED_POS_RAD, ID2 ID2_DESIRED_POS_RAD, ..., IDN IDN_DESIRED_POSITION_RAD]
+Float array: [ID1, ID1_DESIRED_POS_RAD, ID2, ID2_DESIRED_POS_RAD, ... , IDn, IDn_DESIRED_POSITION_RAD]
 ```
 **Note** that the desired positions are in radians and that the sign of the position tells the motor which way to rotate.
 
