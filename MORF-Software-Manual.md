@@ -1,7 +1,7 @@
 ## Starting MORF
 1. Plug in charged LiPo battery
 2. Press black button and wait for the Intel NUC to power up (It is ready when the joint turn stiff)
-3. Connect to the wireless network called _morfred-pc_ using the password: _morf1324_
+3. Connect to the wireless network called _morf-redpc_ using the password: _morf1324_
 
 ## ROS nodes
 At boot, the following hardware interfacing ROS node will be started at boot.
