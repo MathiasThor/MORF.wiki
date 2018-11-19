@@ -23,7 +23,7 @@ Float array: [ID1, ID1_DESIRED_POS_RAD, ID2, ID2_DESIRED_POS_RAD, ... , IDn, IDn
 ```
 **Note** that the desired positions are in radians and that the sign of the position tells the motor which way to rotate.
 
-### IMU ROS node 
+### imu_driver ROS node 
 **Publishes**
 * Imu _(quaternion orientation, angular vel, linear acc (imu msgs))_
 * Euler _(euler orientation in x, y, z (vector3 msgs))_
@@ -31,7 +31,7 @@ Float array: [ID1, ID1_DESIRED_POS_RAD, ID2, ID2_DESIRED_POS_RAD, ... , IDn, IDn
 
 **Note** the IMU sensor can be calibrated using **bno055_calibration.py** placed in the _catkin/ros_bno055_driver/nodes_ directory.
 
-### blinkstick ROS node
+### blinkstick_square_driver ROS node
 **Subscribes to**
 * set_all_led _(Set color as RGB (ColorRGBA msgs))_
 * set_single_led _(Set color of led A as RGB (ColorRGBA msgs))_
