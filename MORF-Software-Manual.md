@@ -8,18 +8,18 @@ At boot, the following hardware interfacing ROS node will be started at boot.
 
 ### dynamixel_ros_driver ROS node
 **Publishing**
-* joint_Positions _(positions of all joints in rad)_ 
-* joint_Velocities _(angular velocity of all joints in rad/s)_
-* joint_Torques _(torque of all joints in Nm)_
-* joint_ErrorStates
+* joint_Positions _(positions of all joints in rad (float32 array))_ 
+* joint_Velocities _(angular velocity of all joints in rad/s (float32 array))_
+* joint_Torques _(torque of all joints in Nm (float32 array))_
+* joint_ErrorStates _(Error states (int))_
 
 **Subscribes to**
-* multi_joint_commands _(see description below)_
+* multi_joint_commands _(desired position in rad (float32 array))_
 
 **Description**:  
-If you want to control the joints you can publish to the multi_joint_commands topic using the following format:
+Use _multi_joint_commands_ to control the servos. The array should be arranged in the following format:  
 ```{r, engine='bash', count_lines}
-Float array: [ID_1, ID_1_DESIRED_POSITION_IN_RAD, ID_2 ID_2_DESIRED_POSITION_IN_RAD, ..., ID_N ID_N_DESIRED_POSITION_IN_RAD]
+Float array: [ID1, ID1_DESIRED_POS_RAD, ID2 ID2_DESIRED_POS_RAD, ..., IDN IDN_DESIRED_POSITION_RAD]
 ```
 **Note** that the desired positions are in radians and that the sign of the position tells the motor which way to rotate.
 
