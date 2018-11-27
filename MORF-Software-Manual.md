@@ -46,7 +46,7 @@ Install Ansible
 ```{r, engine='bash', count_lines}
 sudo apt install ansible
 ```
-The MORF playbook is placed in _/workspace/gorobots/utils/morfscripts/ansible/Playbook_. 
+The MORF playbook is placed in _~/workspace/gorobots/utils/morfscripts/ansible/Playbook_. 
 If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](https://gitlab.com/ens_sdu/gorobots/wikis/VREP-Installation) (contact mathias@mmmi.sdu.dk to get access if you don't have).
 
 ## Ansible commands
@@ -71,7 +71,7 @@ Stops the controller placed on MORF
 ansible-playbook -i inventory morf_transfer_controller.yml
 ```
 **Description**:  
-Transfers a compiled controller (binary file) from ?? on the host PC to ?? on MORF
+Transfers a compiled controller (binary file) from _~/workspace/gorobots/projects/morf/demo/real/catkin_ws/src/bin/morf_controller_real_ on the host PC to _~/workspace/gorobots-mthor/projects/morf/real/catkin_ws/src/morf_controller/bin_ on MORF
 
 ### Start driver:
 ```{r, engine='bash', count_lines}
@@ -94,10 +94,10 @@ Stops the ROS nodes for the hardware interface to the sensors and servos.
 
 ### Transfer drivers to the robot:
 ```{r, engine='bash', count_lines}
-ansible-playbook -i inventory  morf_update_dynamixel.yml
+ansible-playbook -i inventory  morf_update_drivers.yml
 ```
 **Description**:  
-Transfers ROS nodes soruce code from ?? on the host pc to ?? on MORF  
+Transfers ROS node soruce codes from _~/catkin_ws/src/*_ on the host pc to _~/catkin_ws/src/*_ on MORF  
 
 **Note**: You need to compile the driver afterwards using - see _Compiling the driver workspace on MORF_ below.
 
