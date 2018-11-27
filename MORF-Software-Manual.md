@@ -106,7 +106,7 @@ Transfers driver (i.e., ROS nodes) soruce code for the IMU, Dynamixel, and LED a
 ./compile_drivers.sh
 ```
 **Description**:  
-Combiles the catkin workspace in ?? on MORF
+Combiles the catkin workspace in _~/catkin_ws/_ on MORF
 
 ## Plotting the feedback from the joints
 The following lets you see the sensory feedback in a graph.
