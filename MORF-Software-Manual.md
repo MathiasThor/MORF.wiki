@@ -94,16 +94,16 @@ Stops the ROS nodes for the hardware interface to the sensors and servos.
 
 ### Transfer drivers to the robot:
 ```{r, engine='bash', count_lines}
-ansible-playbook -i inventory  morf_update_drivers.yml
+ansible-playbook -i inventory  morf_transfer_drivers.yml
 ```
 **Description**:  
-Transfers ROS node soruce codes from _~/catkin_ws/src/*_ on the host pc to _~/catkin_ws/src/*_ on MORF  
+Transfers driver (i.e., ROS nodes) soruce code for the IMU, Dynamixel, and LED array from _~/catkin_ws/src/*_ on the host pc to _~/catkin_ws/src/*_ on MORF  
 
-**Note**: You need to compile the driver afterwards using - see _Compiling the driver workspace on MORF_ below.
+**Note**: You need to compile the nodes afterward - see _Compiling the driver workspace on MORF_ below.
 
 ### Compiling the driver workspace on MORF
 ```{r, engine='bash', count_lines}
-./compile_dynamixel.sh
+./compile_drivers.sh
 ```
 **Description**:  
 Combiles the catkin workspace in ?? on MORF
