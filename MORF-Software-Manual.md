@@ -67,42 +67,42 @@ ansible-playbook -i inventory morf_controller_stop.yml
 **Description**:  
 Stops the controller binary placed on MORF
 
-### Transfer controller to robot:
+### Update locomotion controller on MORF:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_transfer_controller.yml
 ```
 **Description**:  
 Transfers a compiled controller (binary file) from _~/workspace/gorobots/projects/morf/demo/real/catkin_ws/src/bin/morf_controller_real_ on the host PC to _~/workspace/gorobots-mthor/projects/morf/real/catkin_ws/src/morf_controller/bin_ on MORF
 
-### Start driver:
+### Start hardware interfaces:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_start.yml
 ```
 **Description**:  
-Starts the ROS nodes for the hardware interfaces to the IMU, blinkstick, and servos.  
+Starts the ROS nodes for the hardware interfaces to the IMU, Dynamixel, and LED array.  
 
 **Note**: This command is automatically executed at boot.  
 **Note**: This will make the joints stiff, so remember to put the legs in a sensible position before running this command.
 
-### Stop driver:
+### Stop hardware interfaces:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_stop.yml
 ```
 **Description**:  
-Stops the ROS nodes for the hardware interface to the sensors and servos.  
+Stops the ROS nodes for the hardware interfaces to the IMU, Dynamixel, and LED array.  
 
 **Note**: This will loosen the joint, so make sure that robot will not get damaged if this command is executed.
 
-### Transfer drivers to the robot:
+### Update hardware interfaces on MORF:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory  morf_transfer_drivers.yml
 ```
 **Description**:  
-Transfers driver (i.e., ROS nodes) soruce code for the IMU, Dynamixel, and LED array from _~/catkin_ws/src/*_ on the host pc to _~/catkin_ws/src/*_ on MORF  
+Transfers drivers/hardware interfaces (i.e., ROS nodes) for the IMU, Dynamixel, and LED array from _~/catkin_ws/src/*_ on the host pc to _~/catkin_ws/src/*_ on MORF  
 
 **Note**: You need to compile the nodes afterward - see _Compiling the driver workspace on MORF_ below.
 
-### Compiling the driver workspace on MORF
+### Compiling the hardware interfaces workspace on MORF
 ```{r, engine='bash', count_lines}
 ./compile_drivers.sh
 ```
