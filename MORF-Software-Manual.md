@@ -58,14 +58,14 @@ The following commands assume that you are located in the playbook directory _(/
 ansible-playbook -i inventory morf_controller_start.yml
 ```
 **Description**:  
-Runs the controller placed on MORF
+Runs the controller binary placed on MORF
 
 ### Stop locomotion controller:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_stop.yml
 ```
 **Description**:  
-Stops the controller placed on MORF
+Stops the controller binary placed on MORF
 
 ### Transfer controller to robot:
 ```{r, engine='bash', count_lines}
@@ -79,7 +79,7 @@ Transfers a compiled controller (binary file) from _~/workspace/gorobots/project
 ansible-playbook -i inventory morf_driver_start.yml
 ```
 **Description**:  
-Starts the ROS nodes for the hardware interface to the sensors and servos.  
+Starts the ROS nodes for the hardware interfaces to the IMU, blinkstick, and servos.  
 
 **Note**: This command is automatically executed at boot.  
 **Note**: This will make the joints stiff, so remember to put the legs in a sensible position before running this command.
