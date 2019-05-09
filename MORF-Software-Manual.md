@@ -53,6 +53,11 @@ If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](
 ## Ansible commands
 The following commands assume that you are located in the playbook directory _(/gorobots/utils/morfscripts/ansible/Playbook)_.
 
+**Note** if you get **an error** about missing premissions when running the commands in the next section, then run the following:
+```{r, engine='bash', count_lines}
+ssh-copy-id morf-one@192.168.0.1
+```
+
 ### Start locomotion controller:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_start.yml
