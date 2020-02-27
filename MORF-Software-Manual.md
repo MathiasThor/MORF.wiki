@@ -114,6 +114,22 @@ Transfers drivers/hardware interfaces (i.e., ROS nodes) for the IMU, Dynamixel, 
 **Description**:  
 Combiles the catkin workspace in _~/catkin_ws/_ on MORF
 
+## Running controller on external PC
+Start by connecting to MORF with ssh:
+```{r, engine='bash', count_lines}
+ssh morf-one@192.168.0.1
+```
+then write the following in the MORF-Terminal:
+```{r, engine='bash', count_lines}
+export ROS_IP=192.168.0.1
+export ROS_MASTER_URI=http://192.168.0.1:11311
+```
+then open a new terminal on your laptop and write the following:
+```{r, engine='bash', count_lines}
+export ROS_IP=[IP OF THE wlo#] -- Can be found with $ ifconfig
+export ROS_MASTER_URI=http://192.168.0.1:11311
+```
+
 ## Plotting the feedback from the joints
 The following lets you see the sensory feedback in a graph.
 
